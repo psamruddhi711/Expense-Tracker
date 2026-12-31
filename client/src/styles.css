@@ -1,0 +1,439 @@
+:root {
+  color: #172033;
+  background: #eef3f8;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  outline: 0;
+}
+
+select option {
+  color: #172033;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+input:focus,
+select:focus {
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.83rem;
+  font-weight: 800;
+}
+
+.page,
+.authPage {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(242, 137, 211, 0.8), transparent 28%),
+    linear-gradient(135deg, #5f78e8 0%, #7a4ba0 45%, #f275d7 100%);
+}
+
+.page {
+  padding: 32px 18px 44px;
+}
+
+.shell {
+  width: min(960px, 100%);
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.topbar > div {
+  flex: 1;
+}
+
+.topbar h1,
+.authPanel h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.topbar span {
+  display: block;
+  margin-top: 7px;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel,
+.metric,
+.authPanel,
+.filterBar {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.17);
+  box-shadow: 0 24px 60px rgba(56, 22, 92, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.metric {
+  min-height: 112px;
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  padding: 18px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.metric.balance {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.metric.income {
+  background: rgba(38, 166, 109, 0.24);
+}
+
+.metric.expense {
+  background: rgba(231, 88, 120, 0.26);
+}
+
+.metricIcon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.metric span:not(.metricIcon) {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.metric strong {
+  color: #ffffff;
+  font-size: 1.6rem;
+}
+
+.formPanel {
+  margin-bottom: 24px;
+  padding: 22px;
+}
+
+.formPanel h2,
+.recordsPanel h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: #ffffff;
+  font-size: 1.12rem;
+}
+
+.recordForm {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr;
+  gap: 14px;
+}
+
+.recordForm .wide {
+  grid-column: 1 / -1;
+}
+
+.primaryButton,
+.iconTextButton,
+.textButton,
+.iconButton {
+  min-height: 42px;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-weight: 900;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #68439c;
+  background: #ffffff;
+}
+
+.iconTextButton,
+.textButton,
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.primaryButton:hover,
+.iconTextButton:hover,
+.textButton:hover,
+.iconButton:hover {
+  transform: translateY(-1px);
+}
+
+.filterBar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 124px 156px;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.searchLabel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchLabel svg {
+  position: absolute;
+  left: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.searchLabel input {
+  padding-left: 40px;
+}
+
+.recordsPanel {
+  min-height: 150px;
+  padding: 18px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panelHeader h2 {
+  margin: 0;
+}
+
+.panelHeader span {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.recordList {
+  display: grid;
+  gap: 10px;
+}
+
+.recordItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 70px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 5px solid rgba(255, 255, 255, 0.65);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.recordItem.income {
+  border-left-color: #43d18a;
+}
+
+.recordItem.expense {
+  border-left-color: #ff6e91;
+}
+
+.recordItem strong {
+  display: block;
+}
+
+.recordItem span {
+  display: block;
+  margin-top: 5px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.recordAmount {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.recordAmount .iconButton {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+
+.emptyState {
+  min-height: 120px;
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+  font-weight: 800;
+}
+
+.emptyState p {
+  margin: 0;
+}
+
+.authPage {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.authPanel {
+  width: min(100%, 460px);
+  padding: 28px;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brandIcon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  color: #68439c;
+  background: #ffffff;
+}
+
+.authForm {
+  display: grid;
+  gap: 13px;
+  margin-top: 24px;
+}
+
+.textButton {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 5;
+  transform: translateX(-50%);
+  max-width: min(92vw, 430px);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #172033;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(28, 18, 48, 0.24);
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 22px 12px 34px;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .metricGrid,
+  .recordForm,
+  .filterBar {
+    grid-template-columns: 1fr;
+  }
+
+  .recordItem,
+  .recordAmount {
+    align-items: flex-start;
+  }
+
+  .recordItem {
+    flex-direction: column;
+  }
+}
